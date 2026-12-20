@@ -2,28 +2,29 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "test": "env TS_NODE_PROJECT=\"test/tsconfig.testing.json\" mocha --require ts-node/register 'test/**/*.ts'",
+    "test": "tsc -p test/tsconfig.testing.json && env TSX_TSCONFIG_PATH=test/tsconfig.testing.json mocha --node-option import=tsx 'test/**/*.ts'",
     "lint": "eslint .",
     "lint-and-fix": "eslint . --fix",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc -p test/tsconfig.testing.json"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.1.0",
     "@eslint/js": "^9.13.0",
     "@types/chai": "^5.0.0",
-    "@types/mocha": "^10.0.9",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^22.8.0",
-    "@typescript-eslint/eslint-plugin": "^8.11.0",
-    "@typescript-eslint/parser": "^8.11.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "chai": "^5.1.2",
     "eslint": "^9.13.0",
     "globals": "^15.11.0",
     "http-server": "^14.1.1",
     "less": "^4.2.0",
-    "mocha": "^10.7.3",
-    "ts-node": "^10.9.2",
+    "mocha": "^12.0.3",
+    "tsx": "^4.23.16",
     "typescript": "^5.6.3",
-    "typescript-eslint": "^8.11.0",
-    "vite": "^8.1.6"
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
   }
 }
